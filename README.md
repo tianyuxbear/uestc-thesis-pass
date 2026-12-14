@@ -16,7 +16,7 @@ Typst thesis template for the University of Electronic Science and Technology of
 三行命令初始化并编译示例论文：
 
 ```sh
-typst init @preview/uestc-thesis-pass:0.1.0 my-thesis
+typst init @preview/uestc-thesis-pass:0.1.1 my-thesis
 cd my-thesis
 typst compile thesis.typ
 ```
@@ -40,7 +40,7 @@ typst compile thesis.typ
 
 - **从 Typst Universe 初始化（推荐）**：结构最干净，不涉及仓库源码文件，适合直接撰写论文。
   ```sh
-  typst init @preview/uestc-thesis-pass:0.1.0 my-thesis
+  typst init @preview/uestc-thesis-pass:0.1.1 my-thesis
   cd my-thesis
   typst watch thesis.typ
   ```
@@ -101,7 +101,7 @@ typst compile thesis.typ
 
 ### Typst Web App（在线编辑）
 
-可在 [Typst Web App](https://typst.app/?template=uestc-thesis-pass&version=0.1.0) 中一键创建在线项目，无需本地安装环境。
+可在 [Typst Web App](https://typst.app/?template=uestc-thesis-pass&version=0.1.1) 中一键创建在线项目，无需本地安装环境。
 
 > Web App 云端未预装 Windows 商业字体（宋体、黑体、Times New Roman 等）。初次在线预览可先将 `thesis.typ` 中的 `font-set` 默认值改为 `"preview"`；正式出稿时，请将所需字体文件上传至项目文件栏并切回 `"standard"`。
 
@@ -259,12 +259,13 @@ typst compile --input font-set=preview thesis.typ
 | `thesis.figure` / `thesis.table` / `thesis.three-line-table` | 双语图表题注、自动编号与三线表 |
 | `thesis.listing` | 带题注、行号和边框的跨页代码块 |
 | `thesis.acknowledgements[...]` | 致谢页（盲审省略） |
-| `thesis.bibliography(bibliography("ref.bib"))` | 参考文献标题与 GB/T 7714—2015 文献表 |
+| `thesis.bibliography(bibliography("ref.bib"), baseline: auto)` | 参考文献标题与 GB/T 7714—2015 文献表；可选 `baseline` 覆盖行距（如 `19pt`） |
 | `thesis.appendix[...]` | 附录（章号与图表公式自动切换字母前缀） |
 | `thesis.achievements[...]` | 攻读学位期间成果页（盲审省略） |
 | `thesis.translation-original[...]` / `thesis.translation[...]` | 本科外文资料原文页与译文部分 |
 | `thesis.identity(replacement: ...)[...]` | 包裹正文中需在盲审时隐去的身份信息 |
 | `thesis.zihao` | 中文字号映射（如 `thesis.zihao.wuhao`） |
+| `object-number`（包级导出） | 按章/附录编号辅助函数，便于自定义算法等浮动环境复用 |
 
 ### 盲审
 
