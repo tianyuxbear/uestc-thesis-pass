@@ -81,11 +81,11 @@
   }
 }
 
-#let references(config, body) = {
+#let references(config, body, baseline: auto) = {
   let metrics = typography(config)
-  let baseline = if config.doctype == "bachelor" { metrics.caption } else {
-    20pt
-  }
+  let baseline = if baseline == auto {
+    if config.doctype == "bachelor" { metrics.caption } else { 20pt }
+  } else { baseline }
   set text(
     size: 10.5 * metrics.unit,
     top-edge: baseline - metrics.bottom,

@@ -1,5 +1,6 @@
 #import "utils/config.typ": configure
 #import "utils/style.typ": resolve-fonts, zihao
+#import "utils/numbering.typ": object-number
 #import "utils/figures.typ": thesis-figure, thesis-table, three-line-table
 #import "utils/bibliography.typ": references
 #import "utils/listings.typ": listing
@@ -61,9 +62,9 @@
     table: thesis-table,
     three-line-table: three-line-table.with(doctype: doctype),
     listing: listing.with(config, fonts),
-    bibliography: body => {
+    bibliography: (body, baseline: auto) => {
       heading(level: 1, numbering: none, supplement: [参考文献])[参考文献]
-      references(config, body)
+      references(config, body, baseline: baseline)
     },
     appendix: appendix.with(config),
     translation: translation,
