@@ -3,6 +3,8 @@
 电子科技大学学位论文 Typst 模板，支持本科、学术硕士/博士、专业硕士/博士，提供盲审与双面打印模式。  
 Typst thesis template for the University of Electronic Science and Technology of China (UESTC).
 
+[Typst Universe](https://typst.app/universe/package/uestc-thesis-pass) · [Typst Web App 在线创建（0.1.1）](https://typst.app/?template=uestc-thesis-pass&version=0.1.1)
+
 > 社区维护，未经学校官方认证；提交前请对照学校及学院最新规范核对排版。
 
 <p align="center">
@@ -38,7 +40,7 @@ typst compile thesis.typ
 
 ### 命令行（Typst CLI）
 
-- **从 Typst Universe 初始化（推荐）**：结构最干净，不涉及仓库源码文件，适合直接撰写论文。
+- **从 [Typst Universe](https://typst.app/universe/package/uestc-thesis-pass) 初始化（推荐）**：结构最干净，不涉及仓库源码文件，适合直接撰写论文。
   ```sh
   typst init @preview/uestc-thesis-pass:0.1.1 my-thesis
   cd my-thesis
